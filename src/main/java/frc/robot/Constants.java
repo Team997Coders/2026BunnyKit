@@ -30,4 +30,6 @@ public final class Constants {
     /** Replaying from a log file. */
     REPLAY
   }
+
+  public static final double intakeDeployTime = 2;
 }
