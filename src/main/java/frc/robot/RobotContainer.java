@@ -17,6 +17,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.autoElevator;
 import frc.robot.commands.goTo;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.subsystems.drive.GoToGrid;
@@ -140,18 +141,18 @@ public class RobotContainer {
     }
 
     GoToGrid positions = new GoToGrid(fieldTags.getTags());
-    controller.a().whileTrue(new goTo(drive, positions));
+    goTo movement = new goTo(drive, positions);
+    controller.a().whileTrue(movement.alongWith(new autoElevator(elevator, movement)));
+
+    controller
+        .rightBumper()
+        .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_TOPPLE_RIGHT)));
+
+    controller
+        .leftBumper()
+        .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_TOPPLE_LEFT)));
 
     controller.povUp().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.START)));
-    controller
-        .povDown()
-        .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_TOPPLE_LEFT)));
-    controller
-        .povLeft()
-        .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_LEFT)));
-    controller
-        .povRight()
-        .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_MAX_LEFT)));
   }
 
   /**

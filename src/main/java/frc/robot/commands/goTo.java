@@ -27,6 +27,7 @@ public class goTo extends Command {
   private double distanceMultiplier =
       0.8; // Decides duration of the operation (distance ** constant)
   private double minTime = 0.1; // decides min time of operation
+  public boolean flip = false;
 
   public goTo(Drive drive, GoToGrid grid) {
     this.drive = drive;
@@ -50,7 +51,14 @@ public class goTo extends Command {
     recalculateTrajectory(
         drive.getPose().getTranslation().getDistance(this.goalPos.getTranslation()));
     rController.reset(this.startPos.getRotation().getRadians());
-    rController.setGoal(this.goalPos.getRotation().getRadians());
+    if (Math.abs(this.startPos.getRotation().getRadians() - this.goalPos.getRotation().getRadians())
+        > Math.PI / 2.0) {
+      rController.setGoal(this.goalPos.getRotation().getRadians() - Math.PI);
+      flip = true;
+    } else {
+      rController.setGoal(this.goalPos.getRotation().getRadians());
+      flip = false;
+    }
   }
 
   public void recalculateTrajectory(double distance) {
