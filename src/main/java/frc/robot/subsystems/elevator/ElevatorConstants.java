@@ -41,4 +41,6 @@ public class ElevatorConstants {
 
   public static double motorVoltageLimit = 12.0;
   public static double simUpdateTime = 0.02;
+
+  public static double spinSpeed = 0;
 }

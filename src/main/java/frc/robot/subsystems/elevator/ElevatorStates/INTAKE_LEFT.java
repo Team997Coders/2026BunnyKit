@@ -1,16 +1,19 @@
 package frc.robot.subsystems.elevator.ElevatorStates;
 
 import static frc.robot.subsystems.elevator.ElevatorConstants.pickUpStandingHeight;
-import static frc.robot.subsystems.elevator.ElevatorConstants.toppledAngle;
-
 import frc.robot.subsystems.elevator.ElevatorIOReal;
+import static frc.robot.subsystems.elevator.ElevatorConstants.spinSpeed;
+
 
 public class INTAKE_LEFT extends StateBase{
     
     public INTAKE_LEFT(ElevatorIOReal elevator) {
         super(elevator);
-        angle = -toppledAngle;
+        angle = -Math.PI / 2;
         height = pickUpStandingHeight;
+        motorSpeed = -spinSpeed;
     }
+
+
 
 }

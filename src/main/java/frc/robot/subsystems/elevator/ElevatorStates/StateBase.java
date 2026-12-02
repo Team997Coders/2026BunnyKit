@@ -4,11 +4,17 @@ import edu.wpi.first.wpilibj.Timer;
 import frc.robot.Constants;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIOReal;
+import frc.robot.subsystems.endEffector.endEffector;
+import frc.robot.subsystems.endEffector.endEffectorIOReal;
 
 public class StateBase {
   private ElevatorIOReal elevator;
+  private endEffectorIOReal endEffector;
   public double height;
   public double angle;
+  public double motorSpeed;
+  
+
 
   public StateBase(ElevatorIOReal elevator) {
     this.elevator = elevator;
@@ -31,15 +37,8 @@ public class StateBase {
   }
   
   public void coneMovement() {
-    
-
+    endEffector.setmotor(motorSpeed);
   }
-
+      
   }
   
-
-
-
-
-  
-

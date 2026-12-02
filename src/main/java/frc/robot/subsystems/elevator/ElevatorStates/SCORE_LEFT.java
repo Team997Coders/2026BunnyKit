@@ -1,9 +1,9 @@
 package frc.robot.subsystems.elevator.ElevatorStates;
-
-import static frc.robot.subsystems.elevator.ElevatorConstants.pickUpStandingHeight;
 import static frc.robot.subsystems.elevator.ElevatorConstants.scoreLowHeight;
 
 import frc.robot.subsystems.elevator.ElevatorIOReal;
+import static frc.robot.subsystems.elevator.ElevatorConstants.spinSpeed;
+
 
 public class SCORE_LEFT extends StateBase{
     
@@ -11,6 +11,8 @@ public class SCORE_LEFT extends StateBase{
         super(elevator);
         angle = -Math.PI / 2;
         height = scoreLowHeight;
+        motorSpeed = spinSpeed;
     }
     
 }
+
