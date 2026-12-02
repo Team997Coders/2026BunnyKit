@@ -144,15 +144,15 @@ public class RobotContainer {
     goTo movement = new goTo(drive, positions);
     controller.a().whileTrue(movement.alongWith(new autoElevator(elevator, movement)));
 
-    controller
-        .rightBumper()
-        .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_TOPPLE_RIGHT)));
+    // controller
+    //     .rightBumper()
+    //     .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_TOPPLE_RIGHT)));
 
-    controller
-        .leftBumper()
-        .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_TOPPLE_LEFT)));
+    // controller
+    //     .leftBumper()
+    //     .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_TOPPLE_LEFT)));
 
-    controller.povUp().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.START)));
+    // controller.povUp().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.START)));
   }
 
   /**

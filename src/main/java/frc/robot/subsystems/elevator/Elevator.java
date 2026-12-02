@@ -54,9 +54,9 @@ public class Elevator extends SubsystemBase {
    *
    * @param state Enum of a bunch of states
    */
-  public void setState(ElevatorState state) {
-    setPosition(state.getHeight(), state.getAngle());
-  }
+  // public void setState(ElevatorState state) {
+  //   setPosition(state.getHeight(), state.getAngle());
+  // }
 
   /**
    * @return angle of the elevator arm in radians, with 0 being straight up and positive is
