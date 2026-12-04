@@ -26,6 +26,7 @@ import frc.robot.subsystems.drive.ModuleIOKraken;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO;
+import frc.robot.subsystems.elevator.ElevatorState;
 // import frc.robot.subsystems.elevator.ElevatorIOReal.ArmState;
 import frc.robot.subsystems.elevator.ElevatorState.M_ElevatorState;
 
@@ -88,9 +89,11 @@ public class RobotContainer {
     }
 
     // Set up auto routines
+
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
     elevatorIO = new ElevatorIO() {};
     elevator = new Elevator(elevatorIO);
+
     // Set up SysId routines
     autoChooser.addOption(
         "Drive Wheel Radius Characterization", DriveCommands.wheelRadiusCharacterization(drive));
@@ -108,6 +111,7 @@ public class RobotContainer {
         "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
 
     // Configure the button bindings
+
     configureButtonBindings();
   }
 
@@ -161,7 +165,8 @@ public class RobotContainer {
     boolean pickUpState = false;
     boolean scoreState = false;
 
-    reset.onTrue(Commands.runOnce(null, null) -> M_ElevatorState.M_START.onState());
+    
+    reset.onTrue(Commands.runOnce(M_ElevatorState.M_START.enterState(), M_ElevatorState.M_START));
     
     if (pickUpState == true) {
         
