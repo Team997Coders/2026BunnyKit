@@ -161,7 +161,7 @@ public class RobotContainer {
     boolean pickUpState = false;
     boolean scoreState = false;
 
-   // reset.onTrue(Commands.runOnce(null, null) -> M_ElevatorState.M_START.onState());
+    reset.onTrue(Commands.runOnce(null, null) -> M_ElevatorState.M_START.onState());
     
     if (pickUpState == true) {
         
