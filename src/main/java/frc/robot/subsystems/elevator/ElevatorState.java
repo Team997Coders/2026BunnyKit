@@ -19,46 +19,53 @@ import frc.robot.subsystems.elevator.ElevatorStates.SCORE_LEFT_MAX;
 
 
 public class ElevatorState {
-  private  ElevatorIOReal elevator;
-  private START START = new START(elevator);
-  private INTAKE_RIGHT INTAKE_RIGHT = new INTAKE_RIGHT(elevator);
-  private INTAKE_LEFT INTAKE_LEFT = new INTAKE_LEFT(elevator);
-
-
+  private static ElevatorIOReal elevator;
+  private static START START = new START(elevator);
+  private static INTAKE_RIGHT INTAKE_RIGHT = new INTAKE_RIGHT(elevator);
+  private static INTAKE_LEFT INTAKE_LEFT = new INTAKE_LEFT(elevator);
+  private static INTAKE_TOPPLE_LEFT INTAKE_TOPPLE_LEFT = new INTAKE_TOPPLE_LEFT(elevator);
+  private static INTAKE_TOPPLE_RIGHT INTAKE_TOPPLE_RIGHT = new INTAKE_TOPPLE_RIGHT(elevator);
+  private static SCORE_RIGHT SCORE_RIGHT = new SCORE_RIGHT(elevator);
+  private static SCORE_LEFT SCORE_LEFT = new SCORE_LEFT(elevator);
+  private static SCORE_RIGHT_MAX SCORE_RIGHT_MAX = new SCORE_RIGHT_MAX(elevator);
+  private static SCORE_LEFT_MAX SCORE_LEFT_MAX = new SCORE_LEFT_MAX(elevator);
+  
   public ElevatorState() {}
-  
-  public enum M_ElevatorState {
-    
-  //   // RIGHT AND LEFT: determined by straight forward (0 on gyro/starting position)
-  // M_START(), // Default position for elevator, with elevator down and arm straight up 
-  // M_INTAKE_RIGHT() , // Picks up standing cones on the right side
-  // M_INTAKE_LEFT(), // Picks up standing cones on the left side
-  // M_INTAKE_TOPPLE_RIGHT(), // Picks up toppled cones on the right side
-  // INTAKE_TOPPLE_LEFT(), // Picks up toppled cones on the left side
-  // M_SCORE_RIGHT(), // Score cones (lower-not max height) on the right side
-  // M_SCORE_LEFT(), // Score cones (lower-not max height) on the left side
-  // M_SCORE_MAX_RIGHT(), // Scores cones (max height of elevator) on the right side
-  // M_SCORE_MAX_LEFT(); // Scores cones (max height of elevator) on the left side
+        
+    public enum M_ElevatorState {
+          
+      // RIGHT AND LEFT: determined by straight forward (0 on gyro/starting position)
+      M_START(START), // Default position for elevator, with elevator down and arm straight up 
+      M_INTAKE_RIGHT(INTAKE_RIGHT) , // Picks up standing cones on the right side
+      M_INTAKE_LEFT(INTAKE_LEFT), // Picks up standing cones on the left side
+      M_INTAKE_TOPPLE_RIGHT(INTAKE_TOPPLE_RIGHT), // Picks up toppled cones on the right side
+      M_INTAKE_TOPPLE_LEFT(INTAKE_TOPPLE_LEFT), // Picks up toppled cones on the left side
+      M_SCORE_RIGHT(SCORE_RIGHT), // Score cones (lower-not max height) on the right side
+      M_SCORE_LEFT(SCORE_LEFT), // Score cones (lower-not max height) on the left side
+      M_SCORE_MAX_RIGHT(SCORE_RIGHT_MAX), // Scores cones (max height of elevator) on the right side
+      M_SCORE_MAX_LEFT(SCORE_LEFT_MAX); // Scores cones (max height of elevator) on the left side
 
 
   
-  private Class<?> state;
-  private M_ElevatorState (Class<?> state) { 
-    this.state = state;
-  }
+      private StateBase state;
+      private M_ElevatorState (StateBase state) { 
+  
+        this.state = state;
+      }
+  
 
 
-  public void enterState() {
-    this.enterState();
-  }
+      public void enterState() {
+        this.state.enterState();
+      }
 
-  public boolean atState() {
-    return this.atState();
-  }
+      public boolean atState() {
+        return this.state.atState();
+      }
 
-  public void coneMovement() {
-    this.coneMovement();
-  }
+      public void coneMovement() {
+        this.state.coneMovement();
+      }   
 
 
   

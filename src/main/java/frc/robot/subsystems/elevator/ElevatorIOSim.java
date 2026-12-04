@@ -117,8 +117,8 @@ public class ElevatorIOSim implements ElevatorIO {
 
   // public void setElevatorState(ElevatorState state) {
   //   setElevatorHeightMeters(state.getHeight());
-  //   setArmAngleRad(state.getAngle());
-  // }
+  //    setArmAngleRad(state.getAngle());
+  // // }
 
   public double getHeightMeters() {
     return getHeightTicks() / ticksPerMeter;
