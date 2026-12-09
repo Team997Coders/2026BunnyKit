@@ -12,6 +12,7 @@ import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -151,6 +152,25 @@ public class RobotContainer {
     controller
         .leftBumper()
         .onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_TOPPLE_LEFT)));
+
+    SmartDashboard.putNumber("Manual Elevator Height", 0);
+    controller
+        .x()
+        .onTrue(
+            Commands.runOnce(
+                () ->
+                    elevator.setPosition(
+                        SmartDashboard.getNumber("Manual Elevator Height", 0), 0)));
+
+    SmartDashboard.putNumber("Manual Arm Angle", 0);
+    controller
+        .x()
+        .onTrue(
+            Commands.runOnce(
+                () ->
+                    elevator.setPosition(
+                        SmartDashboard.getNumber("Manual Elevator Height", 0),
+                        SmartDashboard.getNumber("Manual Arm Angle", 0))));
 
     controller.povUp().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.START)));
   }

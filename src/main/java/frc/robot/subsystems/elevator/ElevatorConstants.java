@@ -9,6 +9,7 @@ public class ElevatorConstants {
   public static final double elevatorRealP = 0.5;
   public static final double elevatorRealI = 0.0;
   public static final double elevatorRealD = 0.0;
+  public static final double elevatorFFvolts = 0.0;
 
   public static final DCMotor frontGearbox = DCMotor.getNEO(1);
   public static final DCMotor backGearbox = DCMotor.getNEO(1);
