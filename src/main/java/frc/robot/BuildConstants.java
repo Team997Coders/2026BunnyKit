@@ -11,8 +11,8 @@ public final class BuildConstants {
   public static final String GIT_SHA = "9617b849bc86a3f9e4dafe8749e3554846277efc";
   public static final String GIT_DATE = "2026-12-08 21:12:44 EST";
   public static final String GIT_BRANCH = "simControls";
-  public static final String BUILD_DATE = "2026-12-08 21:22:13 EST";
-  public static final long BUILD_UNIX_TIME = 1796782933078L;
+  public static final String BUILD_DATE = "2026-12-08 21:30:09 EST";
+  public static final long BUILD_UNIX_TIME = 1796783409531L;
   public static final int DIRTY = 1;
 
   private BuildConstants(){}
