@@ -14,18 +14,22 @@ import frc.robot.subsystems.elevator.ElevatorStates.START;
 import frc.robot.subsystems.elevator.ElevatorStates.StateBase;
 
 public class ElevatorState {
-  private static ElevatorIOReal elevator;
-  private static START START = new START(elevator);
-  private static INTAKE_RIGHT INTAKE_RIGHT = new INTAKE_RIGHT(elevator);
-  private static INTAKE_LEFT INTAKE_LEFT = new INTAKE_LEFT(elevator);
-  private static INTAKE_TOPPLE_LEFT INTAKE_TOPPLE_LEFT = new INTAKE_TOPPLE_LEFT(elevator);
-  private static INTAKE_TOPPLE_RIGHT INTAKE_TOPPLE_RIGHT = new INTAKE_TOPPLE_RIGHT(elevator);
-  private static SCORE_RIGHT SCORE_RIGHT = new SCORE_RIGHT(elevator);
-  private static SCORE_LEFT SCORE_LEFT = new SCORE_LEFT(elevator);
-  private static SCORE_RIGHT_MAX SCORE_RIGHT_MAX = new SCORE_RIGHT_MAX(elevator);
-  private static SCORE_LEFT_MAX SCORE_LEFT_MAX = new SCORE_LEFT_MAX(elevator);
 
-  public ElevatorState() {}
+  public static Elevator m_elevator;
+
+  public ElevatorState(Elevator elevator) {
+    m_elevator = elevator;
+  }
+
+  private static START START = new START(m_elevator);
+  private static INTAKE_RIGHT INTAKE_RIGHT = new INTAKE_RIGHT(m_elevator);
+  private static INTAKE_LEFT INTAKE_LEFT = new INTAKE_LEFT(m_elevator);
+  private static INTAKE_TOPPLE_LEFT INTAKE_TOPPLE_LEFT = new INTAKE_TOPPLE_LEFT(m_elevator);
+  private static INTAKE_TOPPLE_RIGHT INTAKE_TOPPLE_RIGHT = new INTAKE_TOPPLE_RIGHT(m_elevator);
+  private static SCORE_RIGHT SCORE_RIGHT = new SCORE_RIGHT(m_elevator);
+  private static SCORE_LEFT SCORE_LEFT = new SCORE_LEFT(m_elevator);
+  private static SCORE_RIGHT_MAX SCORE_RIGHT_MAX = new SCORE_RIGHT_MAX(m_elevator);
+  private static SCORE_LEFT_MAX SCORE_LEFT_MAX = new SCORE_LEFT_MAX(m_elevator);
 
   public enum M_ElevatorState {
 
@@ -48,15 +52,15 @@ public class ElevatorState {
     }
 
     public void enterState() {
-      this.state.enterState();
+      state.enterState();
     }
 
     public boolean atState() {
-      return this.state.atState();
+      return state.atState();
     }
 
     public void coneMovement() {
-      this.state.coneMovement();
+      state.coneMovement();
     }
 
     // /**
@@ -115,5 +119,17 @@ public class ElevatorState {
     // public boolean shouldDeployBar() {
     //   return this.deployBar;
     // }
+  }
+
+  public void enterState(M_ElevatorState m_state) {
+    m_state.enterState();
+  }
+
+  public boolean atState(M_ElevatorState m_state) {
+    return m_state.atState();
+  }
+
+  public void coneMovement(M_ElevatorState m_state) {
+    m_state.coneMovement();
   }
 }

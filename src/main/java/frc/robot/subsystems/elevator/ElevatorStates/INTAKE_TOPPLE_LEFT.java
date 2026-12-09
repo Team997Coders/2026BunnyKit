@@ -4,11 +4,11 @@ import static frc.robot.subsystems.elevator.ElevatorConstants.pickUpToppledHeigh
 import static frc.robot.subsystems.elevator.ElevatorConstants.spinSpeed;
 import static frc.robot.subsystems.elevator.ElevatorConstants.toppledAngle;
 
-import frc.robot.subsystems.elevator.ElevatorIOReal;
+import frc.robot.subsystems.elevator.Elevator;
 
 public class INTAKE_TOPPLE_LEFT extends StateBase {
 
-  public INTAKE_TOPPLE_LEFT(ElevatorIOReal elevator) {
+  public INTAKE_TOPPLE_LEFT(Elevator elevator) {
     super(elevator);
     angle = -toppledAngle;
     height = pickUpToppledHeight;

@@ -1,10 +1,10 @@
 package frc.robot.subsystems.elevator.ElevatorStates;
 
-import frc.robot.subsystems.elevator.ElevatorIOReal;
+import frc.robot.subsystems.elevator.Elevator;
 
 public class START extends StateBase {
 
-  public START(ElevatorIOReal elevator) {
+  public START(Elevator elevator) {
     super(elevator);
     angle = 0;
     height = 0;

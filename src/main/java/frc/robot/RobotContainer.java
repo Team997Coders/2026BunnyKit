@@ -28,6 +28,7 @@ import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
+import frc.robot.subsystems.elevator.ElevatorState;
 import java.io.IOException;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -41,6 +42,7 @@ public class RobotContainer {
   // Subsystems
   private final Drive drive;
   private final Elevator elevator;
+  private final ElevatorState elevatorState;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -92,6 +94,7 @@ public class RobotContainer {
 
     // Set up auto routines
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
+    elevatorState = new ElevatorState(elevator);
 
     // Set up SysId routines
     autoChooser.addOption(
@@ -140,7 +143,9 @@ public class RobotContainer {
 
     GoToGrid positions = new GoToGrid(fieldTags.getTags());
     goTo movement = new goTo(drive, positions);
-    controller.a().whileTrue(movement.alongWith(new autoElevator(elevator, movement)));
+    controller
+        .a()
+        .whileTrue(movement.alongWith(new autoElevator(elevator, movement, elevatorState)));
   }
 
   /**
