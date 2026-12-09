@@ -8,17 +8,18 @@
 package frc.robot;
 
 import com.pathplanner.lib.auto.AutoBuilder;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.apriltag.AprilTagFieldLayout;
+import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.commands.DriveCommands;
+import frc.robot.commands.autoElevator;
+import frc.robot.commands.goTo;
 import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.drive.GoToGrid;
 import frc.robot.subsystems.drive.GyroIO;
 import frc.robot.subsystems.drive.GyroIORedux;
 import frc.robot.subsystems.drive.ModuleIO;
@@ -26,7 +27,8 @@ import frc.robot.subsystems.drive.ModuleIOKraken;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO;
-// import frc.robot.subsystems.elevator.ElevatorIOReal.ArmState;
+import frc.robot.subsystems.elevator.ElevatorIOSim;
+import java.io.IOException;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -36,17 +38,15 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  * subsystems, commands, and button mappings) should be declared here.
  */
 public class RobotContainer {
-
   // Subsystems
   private final Drive drive;
+  private final Elevator elevator;
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
-  private final Elevator elevator;
-  private final ElevatorIO elevatorIO;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -60,6 +60,8 @@ public class RobotContainer {
                 new ModuleIOKraken(1),
                 new ModuleIOKraken(2),
                 new ModuleIOKraken(3));
+
+        elevator = new Elevator(new ElevatorIO() {});
         break;
 
       case SIM:
@@ -71,6 +73,8 @@ public class RobotContainer {
                 new ModuleIOSim(),
                 new ModuleIOSim(),
                 new ModuleIOSim());
+
+        elevator = new Elevator(new ElevatorIOSim());
         break;
 
       default:
@@ -82,14 +86,12 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {},
                 new ModuleIO() {});
+        elevator = new Elevator(new ElevatorIO() {});
         break;
     }
 
     // Set up auto routines
-
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
-    elevatorIO = new ElevatorIO() {};
-    elevator = new Elevator(elevatorIO);
 
     // Set up SysId routines
     autoChooser.addOption(
@@ -108,7 +110,6 @@ public class RobotContainer {
         "Drive SysId (Dynamic Reverse)", drive.sysIdDynamic(SysIdRoutine.Direction.kReverse));
 
     // Configure the button bindings
-
     configureButtonBindings();
   }
 
@@ -127,44 +128,19 @@ public class RobotContainer {
             () -> -controller.getLeftX(),
             () -> -controller.getRightX()));
 
-    // Lock to 0° when A button is held
-    controller
-        .a()
-        .whileTrue(
-            DriveCommands.joystickDriveAtAngle(
-                drive,
-                () -> -controller.getLeftY(),
-                () -> -controller.getLeftX(),
-                () -> Rotation2d.kZero));
+    AprilTagFieldLayout fieldTags;
+    try {
+      fieldTags =
+          new AprilTagFieldLayout(
+              Filesystem.getDeployDirectory().toPath().resolve("bunnyTagsSim.json"));
+    } catch (IOException e) {
+      e.printStackTrace();
+      fieldTags = null; // will crash code :)
+    }
 
-    // Switch to X pattern when X button is pressed
-    controller.x().onTrue(Commands.runOnce(drive::stopWithX, drive));
-
-    // Reset gyro to 0° when B button is pressed
-    controller
-        .b()
-        .onTrue(
-            Commands.runOnce(
-                    () ->
-                        drive.setPose(
-                            new Pose2d(drive.getPose().getTranslation(), Rotation2d.kZero)),
-                    drive)
-                .ignoringDisable(true));
-
-    Trigger togglePickup = controller.a();
-    Trigger toggleScoreHeight = controller.b();
-    Trigger reset = controller.y();
-    Trigger score = controller.x();
-    Trigger pickUpLeft = controller.leftBumper();
-    Trigger pickUpRight = controller.rightBumper();
-    Trigger objectDetect = controller.leftTrigger();
-    Trigger autoAlign = controller.rightTrigger();
-    boolean pickUpState = false;
-    boolean scoreState = false;
-
-    // reset.onTrue(Commands.runOnce(M_ElevatorState::enterState, something cool));
-
-    if (pickUpState == true) {}
+    GoToGrid positions = new GoToGrid(fieldTags.getTags());
+    goTo movement = new goTo(drive, positions);
+    controller.a().whileTrue(movement.alongWith(new autoElevator(elevator, movement)));
   }
 
   /**
