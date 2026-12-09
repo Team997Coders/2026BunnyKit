@@ -14,7 +14,6 @@ import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.Subsystem;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
@@ -27,10 +26,7 @@ import frc.robot.subsystems.drive.ModuleIOKraken;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO;
-import frc.robot.subsystems.elevator.ElevatorState;
 // import frc.robot.subsystems.elevator.ElevatorIOReal.ArmState;
-import frc.robot.subsystems.elevator.ElevatorState.M_ElevatorState;
-
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -40,9 +36,8 @@ import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
  * subsystems, commands, and button mappings) should be declared here.
  */
 public class RobotContainer {
-  
 
-// Subsystems
+  // Subsystems
   private final Drive drive;
 
   // Controller
@@ -52,7 +47,6 @@ public class RobotContainer {
   private final LoggedDashboardChooser<Command> autoChooser;
   private final Elevator elevator;
   private final ElevatorIO elevatorIO;
-  
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -168,13 +162,9 @@ public class RobotContainer {
     boolean pickUpState = false;
     boolean scoreState = false;
 
-    
-   // reset.onTrue(Commands.runOnce(M_ElevatorState::enterState, something cool));
-    
-    if (pickUpState == true) {
-        
-    }
-   
+    // reset.onTrue(Commands.runOnce(M_ElevatorState::enterState, something cool));
+
+    if (pickUpState == true) {}
   }
 
   /**

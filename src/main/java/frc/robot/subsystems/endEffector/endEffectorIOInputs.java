@@ -1,5 +1,3 @@
 package frc.robot.subsystems.endEffector;
 
-public class endEffectorIOInputs {
-
-}
+public class endEffectorIOInputs {}

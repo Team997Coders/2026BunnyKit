@@ -5,13 +5,12 @@ import static frc.robot.subsystems.elevator.ElevatorConstants.spinSpeed;
 
 import frc.robot.subsystems.elevator.ElevatorIOReal;
 
-public class SCORE_LEFT_MAX extends StateBase{
-    
-    public SCORE_LEFT_MAX(ElevatorIOReal elevator) {
-        super(elevator);
-        angle = -Math.PI / 4;
-        height = scoreHighHeight;
-        motorSpeed = spinSpeed;
-    }
+public class SCORE_LEFT_MAX extends StateBase {
 
+  public SCORE_LEFT_MAX(ElevatorIOReal elevator) {
+    super(elevator);
+    angle = -Math.PI / 4;
+    height = scoreHighHeight;
+    motorSpeed = spinSpeed;
+  }
 }
