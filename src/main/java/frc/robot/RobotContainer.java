@@ -26,6 +26,9 @@ import frc.robot.subsystems.drive.ModuleIOKraken;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO;
+import frc.robot.subsystems.elevator.ElevatorIOReal;
+import frc.robot.subsystems.elevator.ElevatorIOSim;
+
 // import frc.robot.subsystems.elevator.ElevatorIOReal.ArmState;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -46,7 +49,6 @@ public class RobotContainer {
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
   private final Elevator elevator;
-  private final ElevatorIO elevatorIO;
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -60,6 +62,7 @@ public class RobotContainer {
                 new ModuleIOKraken(1),
                 new ModuleIOKraken(2),
                 new ModuleIOKraken(3));
+       elevator = new Elevator(new ElevatorIOReal());
         break;
 
       case SIM:
@@ -71,6 +74,7 @@ public class RobotContainer {
                 new ModuleIOSim(),
                 new ModuleIOSim(),
                 new ModuleIOSim());
+        elevator = new Elevator(new ElevatorIOSim());
         break;
 
       default:
@@ -82,15 +86,14 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {},
                 new ModuleIO() {});
+        elevator = new Elevator(new ElevatorIO() {});
         break;
     }
 
     // Set up auto routines
 
     autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
-    elevatorIO = new ElevatorIO() {};
-    elevator = new Elevator(elevatorIO);
-
+    
     // Set up SysId routines
     autoChooser.addOption(
         "Drive Wheel Radius Characterization", DriveCommands.wheelRadiusCharacterization(drive));
