@@ -34,12 +34,15 @@ public class ElevatorConstants {
   public static final double scoreLowHeight = 0.3;
   public static final double scoreHighHeight = 0.45;
 
-  public static int motor1ID = 12; // TODO: get real can id's
-  public static int motor2ID = 10;
+  public static int motor1ID = 10; // TODO: get real can id's
+  public static int motor2ID = 12;
   public static int endcoder1ID = 0;
   public static int encoder2ID = 0;
   public static int armcoderID = 0;
 
   public static double motorVoltageLimit = 12.0;
   public static double simUpdateTime = 0.02;
+
+  public static double maxHeight = 0.46;
+  public static double minHeight = 0.0;
 }

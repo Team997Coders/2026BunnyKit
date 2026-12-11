@@ -2,13 +2,11 @@ package frc.robot.subsystems.elevator;
 
 import static frc.robot.subsystems.elevator.ElevatorConstants.*;
 
-import com.reduxrobotics.sensors.canandmag.Canandmag;
-import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkAbsoluteEncoder;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.wpilibj.motorcontrol.Spark;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class ElevatorIOReal implements ElevatorIO {
@@ -16,7 +14,7 @@ public class ElevatorIOReal implements ElevatorIO {
   public SparkMax motor2;
   public SparkAbsoluteEncoder motor1encoder;
   public SparkAbsoluteEncoder motor2encoder;
- // public Canandmag armencoder;
+  // public Canandmag armencoder;
   public static ElevatorState currentState;
 
   private PIDController frontController =
@@ -24,7 +22,9 @@ public class ElevatorIOReal implements ElevatorIO {
   private PIDController backController =
       new PIDController(elevatorRealP, elevatorSimI, elevatorRealD);
   private double elevatorFFvolts =
-      ElevatorConstants.elevatorFFvolts; // Assuming FF volts is going to be the bare minimum to keep the elevator from dropping
+      ElevatorConstants
+          .elevatorFFvolts; // Assuming FF volts is going to be the bare minimum to keep the
+  // elevator from dropping
   private double frontAppliedVolts = 0.0;
   private double backAppliedVolts = 0.0;
 
@@ -36,7 +36,7 @@ public class ElevatorIOReal implements ElevatorIO {
     motor2 = new SparkMax(ElevatorConstants.motor2ID, MotorType.kBrushless);
     motor1encoder = motor1.getAbsoluteEncoder();
     motor2encoder = motor2.getAbsoluteEncoder();
-   // armencoder = new Canandmag(ElevatorConstants.armcoderID);
+    // armencoder = new Canandmag(ElevatorConstants.armcoderID);
   }
 
   @Override
@@ -84,7 +84,13 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public void setElevatorHeightMeters(double height) {
-    setElevatorHeightEncoderTicks(height * ticksPerMeter);
+    if (height > maxHeight) {
+      setElevatorHeightEncoderTicks(maxHeight * ticksPerMeter);
+    } else if (height < minHeight) {
+      setElevatorHeightEncoderTicks(minHeight * ticksPerMeter);
+    } else {
+      setElevatorHeightEncoderTicks(height * ticksPerMeter);
+    }
   }
 
   public void setElevatorHeightEncoderTicks(double ticks) {

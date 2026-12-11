@@ -47,6 +47,7 @@ public class RobotContainer {
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
+  //   private final CommandXboxController backupController = new CommandXboxController(1);
 
   // Dashboard inputs
   private final LoggedDashboardChooser<Command> autoChooser;
@@ -155,22 +156,39 @@ public class RobotContainer {
 
     SmartDashboard.putNumber("Manual Elevator Height", 0);
     controller
-        .x()
+        .povLeft()
         .onTrue(
             Commands.runOnce(
                 () ->
                     elevator.setPosition(
-                        SmartDashboard.getNumber("Manual Elevator Height", 0), 0)));
+                        elevator.getHeight() - 0.05, elevator.getArmAngle().getRadians())));
+
+    controller
+        .povRight()
+        .onTrue(
+            Commands.runOnce(
+                () ->
+                    elevator.setPosition(
+                        elevator.getHeight() + 0.05, elevator.getArmAngle().getRadians())));
 
     SmartDashboard.putNumber("Manual Arm Angle", 0);
-    controller
-        .y()
-        .onTrue(
-            Commands.runOnce(
-                () ->
-                    elevator.setPosition(
-                        SmartDashboard.getNumber("Manual Elevator Height", 0),
-                        SmartDashboard.getNumber("Manual Arm Angle", 0))));
+    // backupController
+    //     .povLeft()
+    //     .whileTrue(
+    //         Commands.run(
+    //             () ->
+    //                 elevator.setPosition(
+    //                     elevator.getHeight(),
+    //                     elevator.getArmAngle().getRadians() - 0.1)));
+
+    // backupController
+    //     .povRight()
+    //     .whileTrue(
+    //         Commands.run(
+    //             () ->
+    //                 elevator.setPosition(
+    //                     elevator.getHeight(),
+    //                     elevator.getArmAngle().getRadians()  0.1)));
 
     controller.povUp().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.START)));
   }
