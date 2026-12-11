@@ -12,6 +12,7 @@ import static frc.robot.subsystems.elevator.ElevatorConstants.*;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj.Alert.AlertType;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import org.littletonrobotics.junction.Logger;
 
@@ -32,6 +33,10 @@ public class Elevator extends SubsystemBase {
   public void periodic() {
     io.updateInputs(inputs);
     Logger.processInputs("Elevator", inputs);
+    SmartDashboard.putNumber("front motor position", inputs.frontMotorPositionRad);
+    SmartDashboard.putNumber("back motor position", inputs.backMotorPositionRad);
+    SmartDashboard.putNumber("front motor velocity", inputs.frontMotorVelocityRadPerSec);
+    SmartDashboard.putNumber("back motor velocity", inputs.backMotorVelocityRadPerSec);
 
     // Update alerts
     frontDisconnectedAlert.set(!inputs.frontMotorConnected);

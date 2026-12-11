@@ -7,7 +7,6 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class ElevatorIOReal implements ElevatorIO {
   public SparkMax motor1;
@@ -61,13 +60,11 @@ public class ElevatorIOReal implements ElevatorIO {
     inputs.frontMotorCurrentAmps = motor1.getOutputCurrent();
     inputs.backMotorCurrentAmps = motor2.getOutputCurrent();
     inputs.frontMotorPositionRad = motor1encoder.getPosition();
-    SmartDashboard.putNumber("front motor position", motor1encoder.getPosition());
     inputs.backMotorPositionRad = motor2encoder.getPosition();
-    SmartDashboard.putNumber("back motor position", motor2encoder.getPosition());
+
     inputs.frontMotorVelocityRadPerSec = motor1encoder.getVelocity();
-    SmartDashboard.putNumber("front motor velocity", motor1encoder.getVelocity());
+
     inputs.backMotorVelocityRadPerSec = motor2encoder.getVelocity();
-    SmartDashboard.putNumber("back motor velocity", motor2encoder.getVelocity());
 
     inputs.targetHeightMeters = targetHeightTicks / ticksPerMeter;
     inputs.targetHeightTicks = targetHeightTicks;
@@ -110,7 +107,8 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public double getHeightTicks() {
-    return (motor1encoder.getPosition() - motor2encoder.getPosition()) * ticksPerRadianMotor;
+    return (motor1.getEncoder().getPosition() - motor2.getEncoder().getPosition())
+        * ticksPerRadianMotor;
   }
 
   public double getArmAngleRadians() {
@@ -118,6 +116,7 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public double getArmAngleTicks() {
-    return (motor1encoder.getPosition() + motor2encoder.getPosition()) * ticksPerRadianMotor;
+    return (motor1.getEncoder().getPosition() + motor2.getEncoder().getPosition())
+        * ticksPerRadianMotor;
   }
 }
