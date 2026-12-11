@@ -21,9 +21,7 @@ public class ElevatorIOReal implements ElevatorIO {
   private PIDController backController =
       new PIDController(elevatorRealP, elevatorSimI, elevatorRealD);
   private double elevatorFFvolts =
-      ElevatorConstants
-          .elevatorFFvolts; // Assuming FF volts is going to be the bare minimum to keep the
-  // elevator from dropping
+      ElevatorConstants.elevatorFFvolts; // Assuming FF volts is going to be the bare minimum to keep the elevator from dropping
   private double frontAppliedVolts = 0.0;
   private double backAppliedVolts = 0.0;
 

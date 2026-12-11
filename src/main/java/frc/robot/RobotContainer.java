@@ -164,7 +164,7 @@ public class RobotContainer {
 
     SmartDashboard.putNumber("Manual Arm Angle", 0);
     controller
-        .x()
+        .y()
         .onTrue(
             Commands.runOnce(
                 () ->
