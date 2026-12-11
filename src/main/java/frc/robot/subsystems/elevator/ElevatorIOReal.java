@@ -4,16 +4,19 @@ import static frc.robot.subsystems.elevator.ElevatorConstants.*;
 
 import com.reduxrobotics.sensors.canandmag.Canandmag;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkAbsoluteEncoder;
 import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.wpilibj.motorcontrol.Spark;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class ElevatorIOReal implements ElevatorIO {
   public SparkMax motor1;
   public SparkMax motor2;
-  public Canandmag motor1encoder;
-  public Canandmag motor2encoder;
-  public Canandmag armencoder;
+  public SparkAbsoluteEncoder motor1encoder;
+  public SparkAbsoluteEncoder motor2encoder;
+ // public Canandmag armencoder;
   public static ElevatorState currentState;
 
   private PIDController frontController =
@@ -31,9 +34,9 @@ public class ElevatorIOReal implements ElevatorIO {
   public ElevatorIOReal() {
     motor1 = new SparkMax(ElevatorConstants.motor1ID, MotorType.kBrushless);
     motor2 = new SparkMax(ElevatorConstants.motor2ID, MotorType.kBrushless);
-    motor1encoder = new Canandmag(ElevatorConstants.endcoder1ID);
-    motor2encoder = new Canandmag(ElevatorConstants.encoder2ID);
-    armencoder = new Canandmag(ElevatorConstants.armcoderID);
+    motor1encoder = motor1.getAbsoluteEncoder();
+    motor2encoder = motor2.getAbsoluteEncoder();
+   // armencoder = new Canandmag(ElevatorConstants.armcoderID);
   }
 
   @Override
@@ -57,10 +60,14 @@ public class ElevatorIOReal implements ElevatorIO {
     inputs.backMotorConnected = true;
     inputs.frontMotorCurrentAmps = motor1.getOutputCurrent();
     inputs.backMotorCurrentAmps = motor2.getOutputCurrent();
-    inputs.frontMotorPositionRad = motor1encoder.getAbsPosition();
-    inputs.backMotorPositionRad = motor2encoder.getAbsPosition();
+    inputs.frontMotorPositionRad = motor1encoder.getPosition();
+    SmartDashboard.putNumber("front motor position", motor1encoder.getPosition());
+    inputs.backMotorPositionRad = motor2encoder.getPosition();
+    SmartDashboard.putNumber("back motor position", motor2encoder.getPosition());
     inputs.frontMotorVelocityRadPerSec = motor1encoder.getVelocity();
+    SmartDashboard.putNumber("front motor velocity", motor1encoder.getVelocity());
     inputs.backMotorVelocityRadPerSec = motor2encoder.getVelocity();
+    SmartDashboard.putNumber("back motor velocity", motor2encoder.getVelocity());
 
     inputs.targetHeightMeters = targetHeightTicks / ticksPerMeter;
     inputs.targetHeightTicks = targetHeightTicks;
@@ -97,7 +104,7 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public double getHeightTicks() {
-    return (motor1encoder.getAbsPosition() - motor2encoder.getAbsPosition()) * ticksPerRadianMotor;
+    return (motor1encoder.getPosition() - motor2encoder.getPosition()) * ticksPerRadianMotor;
   }
 
   public double getArmAngleRadians() {
@@ -105,6 +112,6 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public double getArmAngleTicks() {
-    return (motor1encoder.getAbsPosition() + motor2encoder.getAbsPosition()) * ticksPerRadianMotor;
+    return (motor1encoder.getPosition() + motor2encoder.getPosition()) * ticksPerRadianMotor;
   }
 }
