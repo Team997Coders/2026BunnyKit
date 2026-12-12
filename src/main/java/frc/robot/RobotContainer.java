@@ -30,6 +30,7 @@ import frc.robot.subsystems.drive.ModuleIOKraken;
 import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO;
+import frc.robot.subsystems.elevator.ElevatorIOReal;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.ElevatorState;
 import java.io.IOException;
@@ -67,7 +68,7 @@ public class RobotContainer {
                 new ModuleIOKraken(2),
                 new ModuleIOKraken(3));
 
-        elevator = new Elevator(new ElevatorIO() {});
+        elevator = new Elevator(new ElevatorIOReal());
         break;
 
       case SIM:
@@ -173,6 +174,8 @@ public class RobotContainer {
                     elevator.setPosition(
                         elevator.getHeight() + 0.05, elevator.getArmAngle().getRadians())));
 
+    controller.povDown().onTrue(Commands.runOnce(() -> elevator.resetEncoders()));
+
     SmartDashboard.putNumber("Manual Arm Angle", 0);
     // backupController
     //     .povLeft()
@@ -193,6 +196,9 @@ public class RobotContainer {
     //                     elevator.getArmAngle().getRadians()  0.1)));
 
     controller.povUp().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.START)));
+    controller.a().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_LEFT)));
+    controller.x().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_LEFT)));
+    controller.y().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_MAX_RIGHT)));
   }
 
   /**

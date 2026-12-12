@@ -18,31 +18,28 @@ public class ElevatorConstants {
   public static final double backMotorReduction = 6.75;
 
   // Making up numbers :)
-  public static final double maxExtensionMeters = 0.7;
-  public static final double maxExtensionEncoderTicks = 2234;
+  public static final double maxExtensionMeters = 1.16;
+  public static final double maxExtensionEncoderTicks = 136.43179742059885;
   public static final double ticksPerMeter = maxExtensionEncoderTicks / maxExtensionMeters;
 
-  public static final double fullRotationTicks = 1302;
-  public static final double ticksPerRadianArm = fullRotationTicks / Math.PI / 2;
+  public static final double fullRotationTicks = 145.5769226367324;
+  public static final double ticksPerRadianArm = fullRotationTicks / Math.PI; // /2
 
   public static final double ticksPerRotation = 42; // real number
   public static final double ticksPerRadianMotor = ticksPerRotation / Math.PI / 2;
 
   public static final double pickUpStandingHeight = 0;
-  public static final double toppledAngle = Math.PI / 2 + 0.6;
+  public static final double toppledAngle = Math.PI / 2;
   public static final double pickUpToppledHeight = 0.05;
-  public static final double scoreLowHeight = 0.3;
-  public static final double scoreHighHeight = 0.45;
+  public static final double scoreLowHeight = 0.5;
+  public static final double scoreHighHeight = 1.0;
 
-  public static int motor1ID = 10; // TODO: get real can id's
+  public static int motor1ID = 10;
   public static int motor2ID = 12;
   public static int endcoder1ID = 0;
   public static int encoder2ID = 0;
   public static int armcoderID = 0;
 
-  public static double motorVoltageLimit = 12.0;
+  public static double motorVoltageLimit = 6.0;
   public static double simUpdateTime = 0.02;
-
-  public static double maxHeight = 0.46;
-  public static double minHeight = 0.0;
 }

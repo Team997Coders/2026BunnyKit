@@ -2,17 +2,21 @@ package frc.robot.subsystems.elevator;
 
 import static frc.robot.subsystems.elevator.ElevatorConstants.*;
 
-import com.revrobotics.spark.SparkAbsoluteEncoder;
+import com.revrobotics.PersistMode;
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
 
 public class ElevatorIOReal implements ElevatorIO {
   public SparkMax motor1;
   public SparkMax motor2;
-  public SparkAbsoluteEncoder motor1encoder;
-  public SparkAbsoluteEncoder motor2encoder;
+  public RelativeEncoder motor1encoder;
+  public RelativeEncoder motor2encoder;
+
   // public Canandmag armencoder;
   public static ElevatorState currentState;
 
@@ -33,22 +37,36 @@ public class ElevatorIOReal implements ElevatorIO {
   public ElevatorIOReal() {
     motor1 = new SparkMax(ElevatorConstants.motor1ID, MotorType.kBrushless);
     motor2 = new SparkMax(ElevatorConstants.motor2ID, MotorType.kBrushless);
-    motor1encoder = motor1.getAbsoluteEncoder();
-    motor2encoder = motor2.getAbsoluteEncoder();
+    motor1encoder = motor1.getEncoder();
+    motor2encoder = motor2.getEncoder();
+
+    motor1encoder.setPosition(0);
+    motor2encoder.setPosition(0);
+
+    SparkMaxConfig config1 = new SparkMaxConfig();
+    SparkMaxConfig config2 = new SparkMaxConfig();
+    config1.idleMode(IdleMode.kCoast);
+    config2.idleMode(IdleMode.kCoast);
+    motor1.configure(
+        config1, com.revrobotics.ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    motor2.configure(
+        config2, com.revrobotics.ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     // armencoder = new Canandmag(ElevatorConstants.armcoderID);
   }
 
   @Override
   public void updateInputs(ElevatorIOInputs inputs) {
-    frontController.setSetpoint(targetAngleTicks + targetHeightTicks);
-    backController.setSetpoint(targetAngleTicks - targetHeightTicks);
+    frontController.setSetpoint(targetAngleTicks - targetHeightTicks);
+    backController.setSetpoint(targetAngleTicks + targetHeightTicks);
 
     frontAppliedVolts =
         elevatorFFvolts
-            + frontController.calculate(motor1encoder.getPosition() * ticksPerRadianMotor);
+            + frontController.calculate(
+                motor1encoder.getPosition() * ticksPerRadianMotor / 2.0 / Math.PI);
     backAppliedVolts =
         -elevatorFFvolts
-            + backController.calculate(motor2encoder.getPosition() * ticksPerRadianMotor);
+            + backController.calculate(
+                motor2encoder.getPosition() * ticksPerRadianMotor / 2.0 / Math.PI);
 
     motor1.setVoltage(MathUtil.clamp(frontAppliedVolts, -motorVoltageLimit, motorVoltageLimit));
     motor2.setVoltage(MathUtil.clamp(backAppliedVolts, -motorVoltageLimit, motorVoltageLimit));
@@ -81,12 +99,12 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public void setElevatorHeightMeters(double height) {
-    if (height > maxHeight) {
-      setElevatorHeightEncoderTicks(maxHeight * ticksPerMeter);
-    } else if (height < minHeight) {
-      setElevatorHeightEncoderTicks(minHeight * ticksPerMeter);
+    if (height > maxExtensionMeters) {
+      setElevatorHeightEncoderTicks(maxExtensionMeters * ticksPerMeter / 2.0);
+    } else if (height < 0.0) {
+      setElevatorHeightEncoderTicks(0.0);
     } else {
-      setElevatorHeightEncoderTicks(height * ticksPerMeter);
+      setElevatorHeightEncoderTicks(height * ticksPerMeter / 2.0);
     }
   }
 
@@ -95,7 +113,7 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public void setArmAngleRad(double radians) {
-    setArmAngleEncoderTicks(radians * ticksPerRadianArm);
+    setArmAngleEncoderTicks(radians * ticksPerRadianArm / 2.0);
   }
 
   public void setArmAngleEncoderTicks(double ticks) {
@@ -107,8 +125,8 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public double getHeightTicks() {
-    return (motor1.getEncoder().getPosition() - motor2.getEncoder().getPosition())
-        * ticksPerRadianMotor;
+    return ((motor2encoder.getPosition() - motor1encoder.getPosition()) * ticksPerRadianMotor)
+        / (2 * Math.PI);
   }
 
   public double getArmAngleRadians() {
@@ -116,7 +134,12 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   public double getArmAngleTicks() {
-    return (motor1.getEncoder().getPosition() + motor2.getEncoder().getPosition())
-        * ticksPerRadianMotor;
+    return ((motor1encoder.getPosition() + motor2encoder.getPosition()) * ticksPerRadianMotor)
+        / (2 * Math.PI);
+  }
+
+  public void resetEncoders() {
+    motor1encoder.setPosition(0);
+    motor2encoder.setPosition(0);
   }
 }

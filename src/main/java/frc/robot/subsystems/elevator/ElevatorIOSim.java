@@ -100,10 +100,12 @@ public class ElevatorIOSim implements ElevatorIO {
   }
 
   public void setElevatorHeightMeters(double height) {
-    if (height > 0.7) {
-      setElevatorHeightEncoderTicks(height);
+    if (height > maxExtensionMeters) {
+      setElevatorHeightEncoderTicks(maxExtensionMeters * ticksPerMeter / 2.0);
+    } else if (height < 0) {
+      setElevatorHeightEncoderTicks(0);
     } else {
-      setElevatorHeightEncoderTicks(height * ticksPerMeter);
+      setElevatorHeightEncoderTicks(height * ticksPerMeter / 2.0);
     }
     ;
   }

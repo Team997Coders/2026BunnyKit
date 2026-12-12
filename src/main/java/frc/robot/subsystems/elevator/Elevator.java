@@ -77,4 +77,9 @@ public class Elevator extends SubsystemBase {
   public double getHeight() {
     return inputs.currentHeightMeters;
   }
+
+  /** Resets the elevator height encoders to both be zero */
+  public void resetEncoders() {
+    io.resetEncoders();
+  }
 }

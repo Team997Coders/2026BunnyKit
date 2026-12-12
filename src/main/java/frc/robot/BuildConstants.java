@@ -5,12 +5,12 @@ public final class BuildConstants {
   public static final String MAVEN_GROUP = "";
   public static final String MAVEN_NAME = "2026BunnyKit";
   public static final String VERSION = "unspecified";
-  public static final int GIT_REVISION = 28;
-  public static final String GIT_SHA = "e949f92ed84626d022c704c0f48f6fb3ed5a153e";
-  public static final String GIT_DATE = "2026-12-10 22:32:30 EST";
+  public static final int GIT_REVISION = 29;
+  public static final String GIT_SHA = "194c1ed4fd529f8ddedf8f27a52e361285e20bb3";
+  public static final String GIT_DATE = "2026-12-10 23:43:12 EST";
   public static final String GIT_BRANCH = "StateRevert";
-  public static final String BUILD_DATE = "2026-12-10 23:40:09 EST";
-  public static final long BUILD_UNIX_TIME = 1796964009992L;
+  public static final String BUILD_DATE = "2026-12-12 18:16:14 EST";
+  public static final long BUILD_UNIX_TIME = 1797117374708L;
   public static final int DIRTY = 1;
 
   private BuildConstants() {}

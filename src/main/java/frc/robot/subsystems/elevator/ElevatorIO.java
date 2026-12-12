@@ -99,4 +99,6 @@ public interface ElevatorIO {
   public default double getArmAngleTicks() {
     return 0.0;
   }
+
+  public default void resetEncoders() {}
 }

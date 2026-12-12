@@ -14,9 +14,9 @@ public enum ElevatorState {
   SCORE_RIGHT(Math.PI / 2, scoreLowHeight), // Score cones (lower-not max height) on the right side
   SCORE_LEFT(-Math.PI / 2, scoreLowHeight), // Score cones (lower-not max height) on the left side
   SCORE_MAX_RIGHT(
-      Math.PI / 4, scoreHighHeight), // Scores cones (max height of elevator) on the right side
+      Math.PI / 2, scoreHighHeight), // Scores cones (max height of elevator) on the right side
   SCORE_MAX_LEFT(
-      -Math.PI / 4, scoreHighHeight); // Scores cones (max height of elevator) on the left side
+      -Math.PI / 2, scoreHighHeight); // Scores cones (max height of elevator) on the left side
 
   private double armAngle;
   private double height;
