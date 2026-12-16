@@ -36,6 +36,10 @@ import frc.robot.subsystems.elevator.ElevatorIO;
 import frc.robot.subsystems.elevator.ElevatorIOReal;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.ElevatorState;
+import frc.robot.subsystems.endEffector.endEffector;
+import frc.robot.subsystems.endEffector.endEffectorIO;
+import frc.robot.subsystems.endEffector.endEffectorIOReal;
+import frc.robot.subsystems.endEffector.endEffectorIOSim;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOPhotonVision;
@@ -54,6 +58,7 @@ public class RobotContainer {
   private final Drive drive;
   private final Elevator elevator;
   private final Vision vision;
+  private final endEffector endEffector;
 
   private String frontCameraName = "pineapple";
   private Transform3d frontCameraTransform =
@@ -91,6 +96,8 @@ public class RobotContainer {
                 drive::addVisionMeasurement,
                 new VisionIOPhotonVision(frontCameraName, frontCameraTransform));
 
+        endEffector = new endEffector(new endEffectorIOReal());
+
         break;
 
       case SIM:
@@ -110,6 +117,8 @@ public class RobotContainer {
                 drive::addVisionMeasurement,
                 new VisionIOPhotonVisionSim(frontCameraName, frontCameraTransform, drive::getPose));
 
+        endEffector = new endEffector(new endEffectorIOSim());
+
         break;
 
       default:
@@ -124,6 +133,9 @@ public class RobotContainer {
         elevator = new Elevator(new ElevatorIO() {});
 
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
+
+        endEffector = new endEffector(new endEffectorIO() {});
+
         break;
     }
 
@@ -206,7 +218,7 @@ public class RobotContainer {
 
     controller.povDown().onTrue(Commands.runOnce(() -> elevator.resetEncoders()));
 
-    /* 
+    /*
     SmartDashboard.putNumber("Manual Arm Angle", 0);
     controller
         .a()
@@ -229,6 +241,8 @@ public class RobotContainer {
     // controller.a().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_LEFT)));
     controller.x().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_LEFT)));
     controller.y().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_MAX_RIGHT)));
+    controller.a().whileTrue(Commands.run(() -> endEffector.intake()));
+    controller.b().whileTrue(Commands.run(() -> endEffector.score()));
   }
 
   /**

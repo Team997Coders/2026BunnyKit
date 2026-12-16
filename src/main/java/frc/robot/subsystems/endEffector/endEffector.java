@@ -14,4 +14,12 @@ public class endEffector extends SubsystemBase {
   public void periodic() {
     io.updateInputs(inputs);
   }
+
+  public void intake() {
+    io.intake();
+  }
+
+  public void score() {
+    io.score();
+  }
 }

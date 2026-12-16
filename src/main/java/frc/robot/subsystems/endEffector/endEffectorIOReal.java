@@ -3,10 +3,8 @@ package frc.robot.subsystems.endEffector;
 import static frc.robot.subsystems.endEffector.endEffectorConstants.*;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
-
-import edu.wpi.first.wpilibj.DigitalInput;
-
 import com.revrobotics.spark.SparkMax;
+import edu.wpi.first.wpilibj.DigitalInput;
 
 public class endEffectorIOReal implements endEffectorIO {
   public SparkMax motor;
@@ -25,17 +23,14 @@ public class endEffectorIOReal implements endEffectorIO {
   @Override
   public void intake() {
     if (!beamBrake.get()) {
-        motor.set(intakeSpeed);
+      motor.set(intakeSpeed);
     } else {
-        motor.set(0);
+      motor.set(0);
     }
   }
 
-   @Override
- public void score() {
+  @Override
+  public void score() {
     motor.set(outtakeSpeed);
-    }
-
-
-
+  }
 }
