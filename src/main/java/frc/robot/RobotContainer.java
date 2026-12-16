@@ -10,6 +10,9 @@ package frc.robot;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.reduxrobotics.canand.CanandEventLoop;
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
+import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
@@ -33,6 +36,10 @@ import frc.robot.subsystems.elevator.ElevatorIO;
 import frc.robot.subsystems.elevator.ElevatorIOReal;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.ElevatorState;
+import frc.robot.subsystems.vision.Vision;
+import frc.robot.subsystems.vision.VisionIO;
+import frc.robot.subsystems.vision.VisionIOPhotonVision;
+import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 import java.io.IOException;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -46,6 +53,15 @@ public class RobotContainer {
   // Subsystems
   private final Drive drive;
   private final Elevator elevator;
+  private final Vision vision;
+
+  private String frontCameraName = "pineapple";
+  private Transform3d frontCameraTransform =
+      new Transform3d(
+          Units.inchesToMeters(5),
+          Units.inchesToMeters(4.5),
+          Units.inchesToMeters(18),
+          new Rotation3d(Math.PI / 2, 0, 0));
 
   // Controller
   private final CommandXboxController controller = new CommandXboxController(0);
@@ -69,6 +85,12 @@ public class RobotContainer {
                 new ModuleIOKraken(3));
 
         elevator = new Elevator(new ElevatorIOReal());
+
+        vision =
+            new Vision(
+                drive::addVisionMeasurement,
+                new VisionIOPhotonVision(frontCameraName, frontCameraTransform));
+
         break;
 
       case SIM:
@@ -82,6 +104,12 @@ public class RobotContainer {
                 new ModuleIOSim());
 
         elevator = new Elevator(new ElevatorIOSim());
+
+        vision =
+            new Vision(
+                drive::addVisionMeasurement,
+                new VisionIOPhotonVisionSim(frontCameraName, frontCameraTransform, drive::getPose));
+
         break;
 
       default:
@@ -94,6 +122,8 @@ public class RobotContainer {
                 new ModuleIO() {},
                 new ModuleIO() {});
         elevator = new Elevator(new ElevatorIO() {});
+
+        vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
         break;
     }
 
@@ -139,7 +169,7 @@ public class RobotContainer {
     try {
       fieldTags =
           new AprilTagFieldLayout(
-              Filesystem.getDeployDirectory().toPath().resolve("bunnyTagsSim.json"));
+              Filesystem.getDeployDirectory().toPath().resolve("bunnyTagsOfficial.json"));
     } catch (IOException e) {
       e.printStackTrace();
       fieldTags = null; // will crash code :)
@@ -176,27 +206,27 @@ public class RobotContainer {
 
     controller.povDown().onTrue(Commands.runOnce(() -> elevator.resetEncoders()));
 
+    /* 
     SmartDashboard.putNumber("Manual Arm Angle", 0);
-    // backupController
-    //     .povLeft()
-    //     .whileTrue(
-    //         Commands.run(
-    //             () ->
-    //                 elevator.setPosition(
-    //                     elevator.getHeight(),
-    //                     elevator.getArmAngle().getRadians() - 0.1)));
+    controller
+        .a()
+        .onTrue(
+            Commands.run(
+                () ->
+                    elevator.setPosition(
+                        elevator.getHeight(), elevator.getArmAngle().getRadians() - 0.1)));
 
-    // backupController
-    //     .povRight()
-    //     .whileTrue(
-    //         Commands.run(
-    //             () ->
-    //                 elevator.setPosition(
-    //                     elevator.getHeight(),
-    //                     elevator.getArmAngle().getRadians()  0.1)));
+    controller
+        .b()
+        .onTrue(
+            Commands.run(
+                () ->
+                    elevator.setPosition(
+                        elevator.getHeight(), elevator.getArmAngle().getRadians() + 0.1)));
+                        */
 
     controller.povUp().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.START)));
-    controller.a().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_LEFT)));
+    // controller.a().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.INTAKE_LEFT)));
     controller.x().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_LEFT)));
     controller.y().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_MAX_RIGHT)));
   }

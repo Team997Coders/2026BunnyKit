@@ -31,7 +31,7 @@ public class ElevatorConstants {
   public static final double pickUpStandingHeight = 0;
   public static final double toppledAngle = Math.PI / 2;
   public static final double pickUpToppledHeight = 0.05;
-  public static final double scoreLowHeight = 0.5;
+  public static final double scoreLowHeight = 0.9;
   public static final double scoreHighHeight = 1.0;
 
   public static int motor1ID = 10;
@@ -40,6 +40,6 @@ public class ElevatorConstants {
   public static int encoder2ID = 0;
   public static int armcoderID = 0;
 
-  public static double motorVoltageLimit = 6.0;
+  public static double motorVoltageLimit = 7.0;
   public static double simUpdateTime = 0.02;
 }

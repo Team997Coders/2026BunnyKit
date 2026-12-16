@@ -49,6 +49,9 @@ public class Robot extends LoggedRobot {
         // Running on a real robot, log to a USB stick ("/U/logs")
         Logger.addDataReceiver(new WPILOGWriter());
         Logger.addDataReceiver(new NT4Publisher());
+        // COMMENTED OUT ADVANTAGE KIT LOGGER SO IT WILL NOT WORK UNTIL UNCOMMENTED OMG LOOK HERE
+        // VERY
+        // IMPORTANT
         break;
 
       case SIM:
