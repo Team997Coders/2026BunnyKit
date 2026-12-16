@@ -4,7 +4,9 @@ import org.littletonrobotics.junction.AutoLog;
 
 public interface endEffectorIO {
   @AutoLog
-  public static class EndEffectorIOInputs {}
+  public static class EndEffectorIOInputs {
+    
+  }
 
   public default void updateInputs(EndEffectorIOInputs input) {}
 
