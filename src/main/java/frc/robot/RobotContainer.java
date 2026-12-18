@@ -242,7 +242,7 @@ public class RobotContainer {
     controller.x().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_LEFT)));
     controller.y().onTrue(Commands.runOnce(() -> elevator.setState(ElevatorState.SCORE_MAX_RIGHT)));
     controller.a().whileTrue(Commands.run(() -> endEffector.intake()));
-    controller.b().whileTrue(Commands.run(() -> endEffector.score()));
+    controller.b().onTrue(Commands.runOnce(() -> endEffector.score()));
   }
 
   /**
