@@ -10,6 +10,7 @@ import edu.wpi.first.wpilibj.Timer;
 public class endEffectorIOReal implements endEffectorIO {
   public SparkMax motor;
   public DigitalInput beamBrake;
+  private final Timer m_timer = new Timer();
 
   public endEffectorIOReal() {
     motor = new SparkMax(motorID, MotorType.kBrushless);
@@ -33,8 +34,14 @@ public class endEffectorIOReal implements endEffectorIO {
 
   @Override
   public void score() {
-    motor.set(StartOutTakeSpeed);
-    
+    double outSpeed = StartOutTakeSpeed;
+    m_timer.restart();
+    while (outSpeed > endOuttakeSpeed){
+        double elapsedSeconds = m_timer.get();
+        motor.setVoltage(outSpeed);
+        outSpeed = StartOutTakeSpeed - (decayRate * elapsedSeconds);
+    }
+
   }
   
 }
